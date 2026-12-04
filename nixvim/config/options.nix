@@ -22,6 +22,18 @@
       relativenumber = true; # Relative line numbers
       scrolloff = 4; # Lines of context
       #sessionoptions = { "buffers", "curdir", "tabpages", "winsize" }
+      # LazyVim core options.lua (line: opt.sessionoptions = ...) — excludes blank/winpos/
+      # terminal/localoptions so session restore never recreates the (empty) explorer window
+      sessionoptions = [
+        "buffers"
+        "curdir"
+        "tabpages"
+        "winsize"
+        "help"
+        "globals"
+        "skiprtp"
+        "folds"
+      ];
       shiftround = true; # Round indent
       shiftwidth = 2; # Size of an indent
       # shortmess:append({ W = true, I = true, c = true })
