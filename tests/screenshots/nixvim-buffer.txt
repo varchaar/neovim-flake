@@ -2,9 +2,9 @@
     1 local M = {}
     2
     3 function M.hello(name)
-   4 ▎ -- TODO: greet louder
-    5 ▎ print("hello " .. name)
-    6 ▎ return name
+   4 │ -- TODO: greet louder
+    5 │ print("hello " .. name)
+    6 │ return name
     7 end
     8
     9 return M

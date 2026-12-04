@@ -15,7 +15,7 @@
       };
       image.enabled = true;
       indent = {
-        enabled = false;
+        enabled = true;
       };
       input.enabled = true;
       notifier = {

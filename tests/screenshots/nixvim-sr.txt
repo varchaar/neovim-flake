@@ -2,9 +2,9 @@
     1 local M = {}                                         │
     2                                                      │  Search:
     3 function M.hello(name)                               │   e.g. foo   foo([a-z0-9]*)   fun\(
-   4 ▎ -- TODO: greet louder                              │  Replace:
-    5 ▎ print("hello " .. name)                            │   e.g. bar   ${1}_foo   $$MY_ENV_VAR
-    6 ▎ return name                                        │  Files Filter:
+   4 │ -- TODO: greet louder                              │  Replace:
+    5 │ print("hello " .. name)                            │   e.g. bar   ${1}_foo   $$MY_ENV_VAR
+    6 │ return name                                        │  Files Filter:
     7 end                                                  │   *.lua
     8                                                      │ 󰮚 Flags:
     9 return M                                             │   e.g. --help --ignore-case (-i) --replace= (empty repla ..

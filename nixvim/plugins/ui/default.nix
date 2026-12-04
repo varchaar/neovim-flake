@@ -1,7 +1,6 @@
 {
   imports = [
     ./alpha.nix
-    ./indent-blankline.nix
     ./bufferline.nix
     ./dressing.nix
     ./lazygit.nix

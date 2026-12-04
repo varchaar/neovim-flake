@@ -13,8 +13,8 @@ nixvim module exists). Grep-able module name in parentheses.
 ## Coding
 - blink-cmp completion engine (lazyvim uses blink) — `plugins.blink-cmp` (coding/cmp.nix)
 - luasnip snippets + friendly-snippets — `plugins.luasnip` (coding/luasnip.nix)
-- mini.pairs / mini.surround (lazyvim mini-surround extra) — `plugins.mini.modules`
-- mini.ai, mini.comment, mini.bufremove, mini.indentscope — `plugins.mini.modules`
+- mini.pairs / mini.surround (lazyvim mini-surround extra) — `plugins.mini.modules` (coding)
+- mini.bufremove — `plugins.mini.modules` (bufferline.nix)
 - better-escape.nvim — `plugins.better-escape` (coding/better-escape.nix)
 - marks.nvim — `plugins.marks` (editor/marks.nix)
 
@@ -49,7 +49,8 @@ nixvim module exists). Grep-able module name in parentheses.
 - nvim-notify — `plugins.notify`
 - which-key (folder labels) — `plugins.which-key`
 - dressing.nvim — extraPlugins dressing (ui/dressing.nix; module exists, via extraPlugins)
-- indent-blankline + mini.indentscope — `plugins.indent-blankline`
+- snacks.indent guide (dual-guide bug fixed: dropped indent-blankline + mini.indentscope;
+  LazyVim core uses only snacks indent when no extra is imported) — ui/snacks.nix
 - neo-tree explorer — `plugins.neo-tree` (nixvim/default.nix)
 - flash jump — `plugins.flash` (editor/flash.nix)
 - snacks picker/navigator alternative: telescope + fzf-native — `plugins.telescope`
