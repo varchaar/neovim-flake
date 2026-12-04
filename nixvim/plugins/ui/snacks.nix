@@ -1,4 +1,12 @@
 {
+  pkgs,
+  ...
+}: {
+  extraPackages = with pkgs; [
+    ripgrep
+    fd
+  ];
+
   plugins.snacks = {
     enable = true;
     settings = {
@@ -34,7 +42,7 @@
     };
   };
 
-  # lazyvim parity (snacks_picker extra): all fuzzy keys go through Snacks.picker
+  # lazyvim parity (snacks_picker extra + editor.lua): all fuzzy/search keys go through Snacks.picker
   keymaps = [
     {
       mode = "n";
@@ -68,6 +76,26 @@
     }
     {
       mode = "n";
+      key = "<leader>n";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.notifications() end
+        '';
+      };
+      options.desc = "Notification History";
+    }
+    {
+      mode = "n";
+      key = "<leader>:";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.command_history() end
+        '';
+      };
+      options.desc = "Command History";
+    }
+    {
+      mode = "n";
       key = "<leader>fb";
       action = {
         __raw = ''
@@ -75,6 +103,16 @@
         '';
       };
       options.desc = "Buffers";
+    }
+    {
+      mode = "n";
+      key = "<leader>fB";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.buffers({ hidden = true, nofile = true }) end
+        '';
+      };
+      options.desc = "Buffers (all)";
     }
     {
       mode = "n";
@@ -98,6 +136,28 @@
     }
     {
       mode = "n";
+      key = "<leader>fc";
+      action = {
+        __raw = ''
+          function()
+            require("snacks").picker.files({ cwd = vim.fn.stdpath("config") })
+          end
+        '';
+      };
+      options.desc = "Find Config File";
+    }
+    {
+      mode = "n";
+      key = "<leader>fg";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_files() end
+        '';
+      };
+      options.desc = "Find Files (git-files)";
+    }
+    {
+      mode = "n";
       key = "<leader>fr";
       action = {
         __raw = ''
@@ -105,6 +165,56 @@
         '';
       };
       options.desc = "Recent";
+    }
+    {
+      mode = "n";
+      key = "<leader>fR";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.recent({ filter = { cwd = true } }) end
+        '';
+      };
+      options.desc = "Recent (cwd)";
+    }
+    {
+      mode = "n";
+      key = "<leader>fp";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.projects() end
+        '';
+      };
+      options.desc = "Projects";
+    }
+    {
+      mode = "n";
+      key = "<leader>gd";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_diff() end
+        '';
+      };
+      options.desc = "Git Diff (hunks)";
+    }
+    {
+      mode = "n";
+      key = "<leader>gs";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_status() end
+        '';
+      };
+      options.desc = "Git Status";
+    }
+    {
+      mode = "n";
+      key = "<leader>gS";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_stash() end
+        '';
+      };
+      options.desc = "Git Stash";
     }
     {
       mode = "n";
@@ -118,6 +228,16 @@
     }
     {
       mode = "n";
+      key = "<leader>sB";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.grep_buffers() end
+        '';
+      };
+      options.desc = "Grep Open Buffers";
+    }
+    {
+      mode = "n";
       key = "<leader>sg";
       action = {
         __raw = ''
@@ -128,6 +248,19 @@
     }
     {
       mode = "n";
+      key = "<leader>sG";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.grep({ root = false }) end
+        '';
+      };
+      options.desc = "Grep (cwd)";
+    }
+    {
+      mode = [
+        "n"
+        "x"
+      ];
       key = "<leader>sw";
       action = {
         __raw = ''
@@ -138,6 +271,246 @@
     }
     {
       mode = "n";
+      key = "<leader>sW";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.grep_word({ root = false }) end
+        '';
+      };
+      options.desc = "Visual selection or word (cwd)";
+    }
+    {
+      mode = "n";
+      key = "<leader>s\"";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.registers() end
+        '';
+      };
+      options.desc = "Registers";
+    }
+    {
+      mode = "n";
+      key = "<leader>s/";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.search_history() end
+        '';
+      };
+      options.desc = "Search History";
+    }
+    {
+      mode = "n";
+      key = "<leader>sa";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.autocmds() end
+        '';
+      };
+      options.desc = "Autocmds";
+    }
+    {
+      mode = "n";
+      key = "<leader>sc";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.command_history() end
+        '';
+      };
+      options.desc = "Command History";
+    }
+    {
+      mode = "n";
+      key = "<leader>sC";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.commands() end
+        '';
+      };
+      options.desc = "Commands";
+    }
+    {
+      mode = "n";
+      key = "<leader>sd";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.diagnostics() end
+        '';
+      };
+      options.desc = "Diagnostics";
+    }
+    {
+      mode = "n";
+      key = "<leader>sD";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.diagnostics_buffer() end
+        '';
+      };
+      options.desc = "Buffer Diagnostics";
+    }
+    {
+      mode = "n";
+      key = "<leader>sh";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.help() end
+        '';
+      };
+      options.desc = "Help Pages";
+    }
+    {
+      mode = "n";
+      key = "<leader>sH";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.highlights() end
+        '';
+      };
+      options.desc = "Highlights";
+    }
+    {
+      mode = "n";
+      key = "<leader>si";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.icons() end
+        '';
+      };
+      options.desc = "Icons";
+    }
+    {
+      mode = "n";
+      key = "<leader>sj";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.jumps() end
+        '';
+      };
+      options.desc = "Jumps";
+    }
+    {
+      mode = "n";
+      key = "<leader>sk";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.keymaps() end
+        '';
+      };
+      options.desc = "Keymaps";
+    }
+    {
+      mode = "n";
+      key = "<leader>sl";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.loclist() end
+        '';
+      };
+      options.desc = "Location List";
+    }
+    {
+      mode = "n";
+      key = "<leader>sm";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.marks() end
+        '';
+      };
+      options.desc = "Marks";
+    }
+    {
+      mode = "n";
+      key = "<leader>sM";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.man() end
+        '';
+      };
+      options.desc = "Man Pages";
+    }
+    {
+      mode = "n";
+      key = "<leader>sR";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.resume() end
+        '';
+      };
+      options.desc = "Resume";
+    }
+    {
+      mode = "n";
+      key = "<leader>sq";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.qflist() end
+        '';
+      };
+      options.desc = "Quickfix List";
+    }
+    {
+      mode = "n";
+      key = "<leader>su";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.undo() end
+        '';
+      };
+      options.desc = "Undotree";
+    }
+    {
+      mode = "n";
+      key = "<leader>sp";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.lazy() end
+        '';
+      };
+      options.desc = "Search for Plugin Spec";
+    }
+    {
+      mode = "n";
+      key = "<leader>uC";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.colorschemes() end
+        '';
+      };
+      options.desc = "Colorschemes";
+    }
+    {
+      mode = "n";
+      key = "<leader>.";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.scratch() end
+        '';
+      };
+      options.desc = "Select Scratch Buffer";
+    }
+    {
+      mode = "n";
+      key = "<leader>;";
+      action = {
+        __raw = ''
+          function() require("snacks").terminal() end
+        '';
+      };
+      options.desc = "Toggle Terminal";
+    }
+    {
+      mode = "n";
+      key = "<leader>E";
+      action = {
+        __raw = ''
+          function() require("snacks").explorer({ cwd = true }) end
+        '';
+      };
+      options.desc = "Explorer Snacks (cwd)";
+    }
+    {
+      mode = "n";
       key = "<leader>?";
       action = {
         __raw = ''
@@ -145,6 +518,21 @@
         '';
       };
       options.desc = "Buffer Keymaps (which-key)";
+    }
+    {
+      key = "<c-w><space>";
+      action = {
+        __raw = ''
+          function() require("which-key").show({ keys = "<c-w>", loop = true }) end
+        '';
+      };
+      options.desc = "Window Hydra Mode (which-key)";
+    }
+    {
+      mode = "n";
+      key = "`";
+      action = "<C-w>w";
+      options.desc = "Switch to Other Buffer";
     }
   ];
 }

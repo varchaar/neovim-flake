@@ -1,9 +1,15 @@
 ➜  Toggle Explorer            │
+➜   Explorer Snacks (cwd)      │
+➜   Keywordprg                 │
+➜ 󰵅 Notification History       │
 ➜ 󰈔 Buffers                    │
-➜  Split window below         │
+➜  Split Window Below         │
+➜ 󰈔 Select Scratch Buffer      │
 ➜   Grep (Root Dir)            │
+➜   Command History            │
+➜  Toggle Terminal            │
 ➜ 󰈔 Buffer Keymaps (which-key) │
-➜  Split window right         │
+➜  Split Window Right         │
 ➜  Find Files (Root Dir)      │
 ➜ 󰈔 +buffer                    │
 ➜  +code                      │

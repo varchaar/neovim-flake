@@ -63,6 +63,14 @@ nixvim module exists). Grep-able module name in parentheses.
 - neorg (notes workspace, concealer, tangle, export, dirman) — extraPlugins + setup
   (neorg.nix; no nixvim module)
 
+## Batch 2 parity (lazyvim behavior matching)
+- grug-far search & replace (`<leader>sr`, transient, filetype prefill) — `plugins.grug-far` (editor/grug-far.nix)
+- nvim-web-devicons colored file icons — `plugins.web-devicons` (ui/web-devicons.nix)
+- snacks picker keymaps (`, / <space> fb fB ff fF fc fg fr fR fp gd gs gS sb sB sg sG sw sW s" s/ sa sc sC sd sD sh sH si sj sk sl sm sM sR sq su sp uC ? <c-w><space> ` . ; E) — ui/snacks.nix (lazyvim snacks_picker extra)
+- which-key `preset = "helix"` + LazyVim spec (groups without + prefix, expand/proxy) — ui/default.nix
+- LazyVim core keymaps (j/k gj-gj, C-arrows resize, A-j/k move lines, n/N smarter, C-s save, <leader>K keywordprg, gco/gcO, <leader>ur, cd, ]d/[d, [q/]q, <leader>bi, <leader>bb) — config/keymaps.nix
+- bufferline offset `snacks_layout_box` (lazyvim ui.lua parity) — ui/bufferline.nix
+
 ## Runtime tools
 - ripgrep, fd, lazygit, stylua, alejandra, prettierd, rustfmt, jq — `extraPackages` / pkgs
 - mason disabled → servers provided by nix — (implicit; no mason modules enabled)
