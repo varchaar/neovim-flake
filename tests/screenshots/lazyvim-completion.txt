@@ -1,13 +1,7 @@
-   1   local-- fixture for UI tests: known content, no diagnostics (keeps both configs stable)
-      local      }
-   2
-   3   function M.hello(name)
-  4   │ -- TODO: greet louder
-   5   │ print("hello " .. name)
-   6   │ return name
-   7   end
-   8
-   9   return M
+  1   hellohello world
+     hello      rown fox
+  2   jumps over the lazy dog
+  3   hello again
 
 
 
@@ -37,4 +31,10 @@
 
 
 
- INSERT  󰢱  sample.lua                                                                        i  Top   1:6    [MASKED-TIME]
+
+
+
+
+
+
+ INSERT  󰦪  sample.txt                                                                        i  Top   1:6    [MASKED-TIME]

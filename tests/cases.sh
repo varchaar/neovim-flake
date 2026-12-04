@@ -9,7 +9,9 @@ CASES=(
   "whichkey||Space"
   "explorer|fixture|Space;e"
   "buffer|fixture|"
-  "completion|fixture|i;l:local"
+  "completion|txt|i;l:hello"
   "split|fixture|C-w;v;C-w;h"
   "telescope|fixture|Space;ff"
+  "grep|fixture|Space;/"
+  "sr|fixture|Space;s;r"
 )

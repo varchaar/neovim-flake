@@ -3,10 +3,10 @@
    2
    3   function M.hello(name)
 ╭───────────────────────── Files ──────────────────────────╮╭─────────────────────── sample.lua ───────────────────────╮
-│                                                     1/1 ││   1   -- fixture for UI tests: known content, no diagnost│
+│                                                     2/2 ││   1   -- fixture for UI tests: known content, no diagnost│
 │──────────────────────────────────────────────────────────││   2   local M = {}                                       │
 │ 󰢱 sample.lua                                             ││   3                                                      │
-│                                                          ││   4   function M.hello(name)                             │
+│ 󰦪 sample.txt                                             ││   4   function M.hello(name)                             │
 │                                                          ││   5   │ -- TODO: greet louder                            │
 │                                                          ││   6   │ print("hello " .. name)                          │
 │                                                          ││   7   │ return name                                      │

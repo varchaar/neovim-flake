@@ -16,6 +16,7 @@ absent), so only a real pty running the wrapper binary exercises the actual UI.
   - `keys`: `;`-separated tokens; `l:foo` = literal text, `Space`/`C-w`/`e` = named keys
 - `tests/run.sh` — runner (modes: `shot`, `test`, `report`)
 - `tests/fixtures/sample.lua` — stable fixture (no diagnostics → no async noise)
+- `tests/fixtures/sample.txt` — LSP-free fixture for the completion popup case
 - `tests/screenshots/` — committed references
 - `Makefile` — targets
 
@@ -35,8 +36,10 @@ absent), so only a real pty running the wrapper binary exercises the actual UI.
 
 ## Masked lines (R5) — and why
 - `all`: clock (`[MASKED-TIME]`) — lualine renders wall time
-- `all`: load-time footer (`in [MASKED-MS]ms`) — lazyvim prints plugin load timing
+- `sr`: statusline row → `[MASKED-SR-SL]` — pending-key echo ("s") lingers variably after grug-far opens
+- `all`: load-time footer (`[MASKED-FOOTER]`) — lazyvim prints plugin load progress with variable width
 - `all`: transient `Loading workspace`/`Progress` lines — lua_ls attach timing differs per config
+- `explorer`: lines cropped to first 40 columns (explorer box) — the preview pane's border height animates as the preview buffer loads
 - `dashboard`: header before the first "Find file" → `[MASKED-HEADER]` — pokemon art is random
 - `whichkey`: text left of the first `➜` stripped — the header row above the popup (pokemon + buttons) is random
 - fixture dir is non-git → gitsigns renders no signs → stable sign column

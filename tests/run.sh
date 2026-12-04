@@ -22,7 +22,7 @@ export XDG_CONFIG_HOME=$TMP/config XDG_DATA_HOME=$TMP/data XDG_STATE_HOME=$TMP/s
 mkdir -p "$TMP/config" "$TMP/data" "$TMP/state" "$TMP/cache"
 # fixtures run from an isolated non-git dir: telescope find_files falls back to cwd
 # (no volatile repo file list), gitsigns finds no repo (stable sign column)
-mkdir -p "$TMP/fixtures" && cp "$HERE/fixtures/sample.lua" "$TMP/fixtures/"
+mkdir -p "$TMP/fixtures" && cp "$HERE/fixtures/sample.lua" "$HERE/fixtures/sample.txt" "$TMP/fixtures/"
 export TERM=xterm-256color LANG=C.UTF-8
 unset GIT_DIR GIT_WORK_TREE
 
@@ -58,18 +58,22 @@ send_seq() {
 mask() {
   local case=$1
   case $case in
+    explorer) awk '{print substr($0,1,40)}' ;; # crop to explorer box: preview pane border height animates
     dashboard) awk '/[Ff]ind [Ff]ile/{m=1} {if(!m) print "[MASKED-HEADER]"; else print}' ;;
     whichkey) awk '/➜/{f=1} f' | sed -E 's/^[^➜]*//' ;;
+    sr) awk 'NR==40{print "[MASKED-SR-SL]"; next} 1' ;; # statusline row: pending-key echo ("s") lingers variably
     *) cat ;;
-  esac | sed -E 's/[0-9]{1,2}:[0-9]{2}/[MASKED-TIME]/; s/in [0-9.]+ms/in [MASKED-MS]ms/' | grep -v 'Loading workspace\|Progress'
+  esac | sed -E 's/[0-9]{1,2}:[0-9]{2}/[MASKED-TIME]/; s/.*Neovim loaded.*/[MASKED-FOOTER]/' | grep -v 'Loading workspace\|Progress'
 }
 
 settle() { # wait until LSP spinner (if any) finishes; predicate not sleep (R3)
   local i=0
   while [ $i -lt 60 ]; do
-    tmux capture-pane -pt uitest 2>/dev/null | grep -q 'Loading workspace\|Progress' || return 0
+    tmux capture-pane -pt uitest 2>/dev/null | grep -q 'Loading workspace\|Progress' || break
     sleep 0.5; i=$((i+1))
   done
+  # let which-key popup / box animations finish (R3): screen stops changing
+  wait_idle
 }
 
 take_shot() { # $1=cfg-name $2=bin $3=file-or-empty $4=keys
@@ -89,7 +93,7 @@ fail=0
 for c in "${CASES[@]}"; do
   IFS='|' read -r name pre keys <<< "$c"
   [ -n "${CASE_OVERRIDE:-}" ] && [ "$name" != "$CASE_OVERRIDE" ] && continue
-  file=""; [ "$pre" = "fixture" ] && file="$TMP/fixtures/sample.lua"
+  file=""; case "$pre" in fixture) file="$TMP/fixtures/sample.lua";; txt) file="$TMP/fixtures/sample.txt";; esac
 
   n=$(take_shot nixvim "$NIXVIM" "$file" "$keys" | mask "$name")
   l=$(take_shot lazyvim "$LAZYVIM" "$file" "$keys" | mask "$name")

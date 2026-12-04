@@ -37,4 +37,4 @@
 ~
 ~
 ~
- NORMAL  [No Name] [-]                                                                          alpha  57%   [MASKED-TIME]
+ NORMAL  [No Name] [-]                                                                         alpha  57%   [MASKED-TIME]

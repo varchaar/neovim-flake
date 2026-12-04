@@ -37,4 +37,4 @@
 ~                                                          │~
 ~                                                          │~
 ~                                                          │~
- NORMAL  sample.lua        utf-8    lua  Top    1:1    sample.lua                                            1:1
+ NORMAL  sample.lua      utf-8     lua  Top    1:1    sample.lua                                            1:1

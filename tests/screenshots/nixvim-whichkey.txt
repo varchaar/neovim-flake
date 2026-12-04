@@ -1,4 +1,16 @@
-➜  Toggle Explorer         󱁐 ➜  Find Files (root dir)   g ➜ 󰊢 +git                    x ➜  +diagnostics/quickf
-➜  Split window below      b ➜ 󰓩 +buffer                 q ➜  +quit/session
-➜   Grep (root dir)         c ➜   +code                   u ➜ 󰑴 +ui
-➜  Split window right      f ➜  +file/find              w ➜  +windows
+➜  Toggle Explorer            │
+➜ 󰈔 Buffers                    │
+➜  Split window below         │
+➜   Grep (Root Dir)            │
+➜ 󰈔 Buffer Keymaps (which-key) │
+➜  Split window right         │
+➜  Find Files (Root Dir)      │
+➜ 󰈔 +buffer                    │
+➜  +code                      │
+➜  +file/find                 │
+➜ 󰊢 +git                       │
+➜  +quit/session              │
+➜  +search                    │
+➜ 󰙵 +ui                        │
+➜  +windows                   │
+➜ 󱖫 +diagnostics/quickfix      │

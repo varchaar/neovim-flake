@@ -33,4 +33,4 @@
 
                                 Quit                                                    q
 
-                                        ⚡ Neovim loaded 7/46 plugins in [MASKED-MS]ms
+[MASKED-FOOTER]

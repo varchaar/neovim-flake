@@ -1,20 +1,7 @@
 {
   plugins.telescope = {
     enable = true;
-    keymaps = {
-      "<leader>/" = {
-        options.desc = "Grep (root dir)";
-        action = "live_grep";
-      };
-      "<leader>ff" = {
-        options.desc = "Find Files (root dir)";
-        action = "find_files";
-      };
-      "<leader><space>" = {
-        options.desc = "Find Files (root dir)";
-        action = "find_files";
-      };
-    };
+    # keymaps removed for lazyvim parity: fuzzy keys go through Snacks.picker
     extensions = {
       fzf-native = {
         enable = true;

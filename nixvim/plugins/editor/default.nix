@@ -6,6 +6,7 @@
     ./flash.nix
     ./yanky.nix
     ./todo-comments.nix
+    ./grug-far.nix
   ];
 
   plugins = {

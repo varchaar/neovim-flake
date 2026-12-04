@@ -7,6 +7,11 @@
         diagnostics = "nvim_lsp";
         close_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
         right_mouse_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
+        offsets = [
+          {
+            filetype = "snacks_layout_box";
+          }
+        ];
       };
     };
   };
