@@ -5,6 +5,7 @@
   extraPackages = with pkgs; [
     ripgrep
     fd
+    lazygit
   ];
 
   plugins.snacks = {
@@ -498,6 +499,31 @@
         '';
       };
       options.desc = "Toggle Terminal";
+    }
+    # --- lazygit via snacks (LazyVim keymaps.lua parity; sets NVIM env so
+    #     open-file inside lazygit uses the parent instance) ---
+    {
+      mode = "n";
+      key = "<leader>gg";
+      action = {
+        __raw = ''
+          function()
+            local ok, root = pcall(Snacks.git.get_root)
+            require("snacks").lazygit({ cwd = ok and root or vim.fn.getcwd() })
+          end
+        '';
+      };
+      options.desc = "Lazygit (Root Dir)";
+    }
+    {
+      mode = "n";
+      key = "<leader>gG";
+      action = {
+        __raw = ''
+          function() require("snacks").lazygit() end
+        '';
+      };
+      options.desc = "Lazygit (cwd)";
     }
     {
       mode = "n";

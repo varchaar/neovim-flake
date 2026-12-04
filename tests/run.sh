@@ -63,7 +63,7 @@ mask() {
     whichkey) awk '/➜/{f=1} f' | sed -E 's/^[^➜]*//' ;;
     sr) awk 'NR==40{print "[MASKED-SR-SL]"; next} 1' ;; # statusline row: pending-key echo ("s") lingers variably
     *) cat ;;
-  esac | sed -E 's/[0-9]{1,2}:[0-9]{2}/[MASKED-TIME]/; s/.*Neovim loaded.*/[MASKED-FOOTER]/; s|/tmp/tmp\.[A-Za-z0-9]+|[TMPDIR]|g' | grep -v 'Loading workspace\|Progress'
+  esac | sed -E 's/[0-9]{1,2}:[0-9]{2}/[MASKED-TIME]/g; s/.*Neovim loaded.*/[MASKED-FOOTER]/; s|/tmp/tmp\.[A-Za-z0-9]+|[TMPDIR]|g' | grep -v 'Loading workspace\|Progress'
 }
 
 settle() { # wait until LSP spinner (if any) finishes; predicate not sleep (R3)

@@ -1,0 +1,40 @@
+  1   -- fixture for UI tests: known content, no diagnostics (keeps both configs stable)
+    1 local M = {}
+    2 Not in a git repository. Create a new git repository? (y/N):
+    3
+   4
+    5
+    6
+    7
+    8
+    9
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+ sample.lua                                                                                                        1:1

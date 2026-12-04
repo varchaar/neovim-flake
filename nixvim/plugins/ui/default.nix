@@ -3,7 +3,6 @@
     ./alpha.nix
     ./bufferline.nix
     ./dressing.nix
-    ./lazygit.nix
     ./snacks.nix
     ./web-devicons.nix
   ];
