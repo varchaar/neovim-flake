@@ -41,19 +41,6 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1724479785,
-        "narHash": "sha256-pP3Azj5d6M5nmG68Fu4JqZmdGt4S4vqI5f8te+E/FTw=",
-        "path": "/nix/store/ia1zpg1s63v6b3vin3n7bxxjgcs51s2r-source",
-        "rev": "d0e1602ddde669d5beb01aec49d71a51937ed7be",
-        "type": "path"
-      },
-      "original": {
-        "id": "nixpkgs",
-        "type": "indirect"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
         "lastModified": 1796020869,
         "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
         "owner": "NixOS",
@@ -71,7 +58,7 @@
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "systems": "systems_2"
       },
       "locked": {
@@ -88,79 +75,10 @@
         "type": "github"
       }
     },
-    "plugin_conform-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1724171242,
-        "narHash": "sha256-Stlor2gH6zSB8DeNRDuaPqSbGGr7Qrb1zVDwpu2cBWA=",
-        "owner": "stevearc",
-        "repo": "conform.nvim",
-        "rev": "62eba813b7501b39612146cbf29cd07f1d4ac29c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stevearc",
-        "repo": "conform.nvim",
-        "type": "github"
-      }
-    },
-    "plugin_hydrate-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1720714511,
-        "narHash": "sha256-kcm6OUS4biYnKYWrq57q1XL5QGL8jcC3AUPQNQF5l8M=",
-        "owner": "stefanlogue",
-        "repo": "hydrate.nvim",
-        "rev": "9e0ca4e553b726eb12ba58a5f8c0738cba7d080c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stefanlogue",
-        "repo": "hydrate.nvim",
-        "type": "github"
-      }
-    },
-    "plugin_night-owl-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1724722869,
-        "narHash": "sha256-YExJT1LVFfYhiE9rX4i/QPIpDNFKh37fliFfuXgNq1k=",
-        "owner": "oxfist",
-        "repo": "night-owl.nvim",
-        "rev": "dee7f700265c240dd04bed6ca1afae2b9415644d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxfist",
-        "repo": "night-owl.nvim",
-        "type": "github"
-      }
-    },
-    "plugin_pokemon-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1686187008,
-        "narHash": "sha256-ZTMkSe7PZYOvdUwgx6x9iruwQ/ioxTPzRFeOh4LAylM=",
-        "owner": "ColaMint",
-        "repo": "pokemon.nvim",
-        "rev": "50c618f88f1ee7cbd0e0d8194176b0d47f6f1c40",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ColaMint",
-        "repo": "pokemon.nvim",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs",
-        "nixvim": "nixvim",
-        "plugin_conform-nvim": "plugin_conform-nvim",
-        "plugin_hydrate-nvim": "plugin_hydrate-nvim",
-        "plugin_night-owl-nvim": "plugin_night-owl-nvim",
-        "plugin_pokemon-nvim": "plugin_pokemon-nvim"
+        "nixvim": "nixvim"
       }
     },
     "systems": {

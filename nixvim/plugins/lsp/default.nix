@@ -14,21 +14,25 @@
           };
         };
       };
-      rust-analyzer = {
+      rust_analyzer = {
         enable = true;
         installCargo = true;
         installRustc = true;
       };
-      nil-ls.enable = true;
-      tsserver.enable = true;
-      eslint.enable = true;
-      eslint.onAttach.function = ''
-        if client.name == "eslint" then
-          client.server_capabilities.documentFormattingProvider = true
-        elseif client.name == "tsserver" then
-          client.server_capabilities.documentFormattingProvider = false
-        end
-      '';
+      nil_ls.enable = true;
+      vtsls.enable = true;
+      eslint = {
+        enable = true;
+        settings.on_attach = ''
+          function(_, client)
+            if client.name == "eslint" then
+              client.server_capabilities.documentFormattingProvider = true
+            elseif client.name == "vtsls" then
+              client.server_capabilities.documentFormattingProvider = false
+            end
+          end
+        '';
+      };
     };
   };
 

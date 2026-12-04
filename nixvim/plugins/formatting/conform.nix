@@ -37,7 +37,7 @@
     rustfmt
     jq
     markdownlint-cli
-    nixfmt-rfc-style
+    nixfmt
   ];
 
   # lazyvim parity: autoformat on by default

@@ -6,10 +6,12 @@
   config = {
     plugins.lsp.enable = true;
     plugins.neo-tree = {
-      closeIfLastWindow = true;
-      buffers.followCurrentFile.enabled = true;
-      filesystem.followCurrentFile.enabled = true;
       enable = true;
+      settings = {
+        close_if_last_window = true;
+        buffers.follow_current_file.enabled = true;
+        filesystem.follow_current_file.enabled = true;
+      };
     };
     plugins.treesitter.enable = true;
   };
