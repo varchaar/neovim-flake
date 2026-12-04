@@ -1,0 +1,27 @@
+➜ 󱥰 Explorer Snacks (root dir) │
+➜ 󱥰 Explorer Snacks (cwd)      │
+➜   Keywordprg                 │
+➜ 󰒲 Lazy                       │
+➜ 󰒲 LazyVim Changelog          │
+➜ 󱥰 Notification History       │
+➜ 󱥰 Select Scratch Buffer      │
+➜ 󱥰 Buffers                    │
+➜  Split Window Below         │
+➜ 󱥰 Toggle Scratch Buffer      │
+➜ 󱥰 Grep (Root Dir)            │
+➜ 󱥰 Command History            │
+➜ 󰈔 Buffer Keymaps (which-key) │
+➜ 󰈔 Switch to Other Buffer     │
+➜  Split Window Right         │
+➜ 󱥰 Find Files (Root Dir)      │
+➜ 󰈔 +buffer                    │
+➜  +code                      │
+➜ 󰃤 +debug                     │
+➜  +file/find                 │
+➜ 󰊢 +git                       │
+➜  +quit/session              │
+➜  +search                    │
+➜ 󰙵 +ui                        │
+➜  +windows                   │
+➜ 󱖫 +diagnostics/quickfix      │
+➜ 󰓩 +tabs                      │

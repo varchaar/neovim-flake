@@ -1,0 +1,40 @@
+  1   local-- fixture for UI tests: known content, no diagnostics (keeps both configs stable)
+    󰉿 local
+    2
+    3 function M.hello(name)
+   4 ▎ -- TODO: greet louder
+    5 ▎ print("hello " .. name)
+    6 ▎ return name
+    7 end
+    8
+    9 return M
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+ INSERT  sample.lua [+]                                                                 utf-8    lua  Top    1:6

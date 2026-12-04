@@ -1,0 +1,39 @@
+╭────────────── Explorer ──────────────╮│   1   -- fixture for UI tests: known content, no diagnostics (keeps both confi
+│                                 2/2 ││   1   local M = {}
+╰──────────────────────────────────────╯│   2
+ 󰝰 fixtures                             │   3   function M.hello(name)
+ └╴󰢱 sample.lua                         │  4   │ -- TODO: greet louder
+                                        │   5   │ print("hello " .. name)
+                                        │   6   │ return name
+                                        │   7   end
+                                        │   8
+                                        │   9   return M
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+                                        │
+ NORMAL                                                                                   <20>   5%   2:1    [MASKED-TIME]

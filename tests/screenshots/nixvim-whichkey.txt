@@ -1,0 +1,4 @@
+➜  Toggle Explorer         󱁐 ➜  Find Files (root dir)   g ➜ 󰊢 +git                    x ➜  +diagnostics/quickf
+➜  Split window below      b ➜ 󰓩 +buffer                 q ➜  +quit/session
+➜   Grep (root dir)         c ➜   +code                   u ➜ 󰑴 +ui
+➜  Split window right      f ➜  +file/find              w ➜  +windows

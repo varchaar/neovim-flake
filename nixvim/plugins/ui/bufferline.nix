@@ -2,18 +2,12 @@
   plugins.bufferline = {
     enable = true;
     settings = {
-      always_show_bufferline = false;
-      diagnostics = "nvim_lsp";
-      close_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
-      right_mouse_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
-      offsets = [
-        {
-          filetype = "neo-tree";
-          text = "Neo-tree";
-          highlight = "Directory";
-          text_align = "left";
-        }
-      ];
+      options = {
+        always_show_bufferline = false;
+        diagnostics = "nvim_lsp";
+        close_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
+        right_mouse_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
+      };
     };
   };
 

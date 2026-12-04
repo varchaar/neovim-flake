@@ -4,7 +4,11 @@
     {
       mode = "n";
       key = "<leader>e";
-      action = "<cmd>Neotree toggle<cr>";
+      action = {
+        __raw = ''
+          function() require("snacks").explorer() end
+        '';
+      };
       options = {
         desc = "Toggle Explorer";
       };

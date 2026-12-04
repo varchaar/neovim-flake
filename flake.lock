@@ -75,10 +75,27 @@
         "type": "github"
       }
     },
+    "plugin_pokemon-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1686187008,
+        "narHash": "sha256-ZTMkSe7PZYOvdUwgx6x9iruwQ/ioxTPzRFeOh4LAylM=",
+        "owner": "ColaMint",
+        "repo": "pokemon.nvim",
+        "rev": "50c618f88f1ee7cbd0e0d8194176b0d47f6f1c40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ColaMint",
+        "repo": "pokemon.nvim",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixvim": "nixvim"
+        "nixvim": "nixvim",
+        "plugin_pokemon-nvim": "plugin_pokemon-nvim"
       }
     },
     "systems": {

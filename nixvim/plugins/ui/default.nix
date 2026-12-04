@@ -1,11 +1,11 @@
 {
   imports = [
     ./alpha.nix
-    # ./dashboard.nix
     ./indent-blankline.nix
     ./bufferline.nix
     ./dressing.nix
     ./lazygit.nix
+    ./snacks.nix
   ];
 
   plugins = {
@@ -55,19 +55,68 @@
             enabled = true;
           };
         };
-        spec = [{
-          "<leader><tab>" = "+tabs";
-          "<leader>b" = "+buffer";
-          "<leader>c" = "+code";
-          "<leader>f" = "+file/find";
-          "<leader>g" = "+git";
-          "<leader>gh" = "+hunks";
-          "<leader>q" = "+quit/session";
-          "<leader>s" = "+search";
-          "<leader>u" = "+ui";
-          "<leader>w" = "+windows";
-          "<leader>x" = "+diagnostics/quickfix";
-        }];
+        spec = [
+          {
+            __unkeyed-1 = "<leader><tab>";
+            group = "+tabs";
+            icon = " ";
+          }
+          {
+            __unkeyed-1 = "<leader>b";
+            group = "+buffer";
+            icon = "󰓩 ";
+          }
+          {
+            __unkeyed-1 = "<leader>c";
+            group = "+code";
+            icon = " ";
+          }
+          {
+            __unkeyed-1 = "<leader>d";
+            group = "+debug";
+            icon = "󰁯 ";
+          }
+          {
+            __unkeyed-1 = "<leader>f";
+            group = "+file/find";
+            icon = " ";
+          }
+          {
+            __unkeyed-1 = "<leader>g";
+            group = "+git";
+            icon = "󰊢 ";
+          }
+          {
+            __unkeyed-1 = "<leader>gh";
+            group = "+hunks";
+            icon = "󰆨 ";
+          }
+          {
+            __unkeyed-1 = "<leader>q";
+            group = "+quit/session";
+            icon = " ";
+          }
+          {
+            __unkeyed-1 = "<leader>s";
+            group = "+search";
+            icon = " ";
+          }
+          {
+            __unkeyed-1 = "<leader>u";
+            group = "+ui";
+            icon = "󰑴 ";
+          }
+          {
+            __unkeyed-1 = "<leader>w";
+            group = "+windows";
+            icon = " ";
+          }
+          {
+            __unkeyed-1 = "<leader>x";
+            group = "+diagnostics/quickfix";
+            icon = " ";
+          }
+        ];
       };
 
       # defaults = {

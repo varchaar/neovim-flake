@@ -1,0 +1,40 @@
+  1   -- fixture for UI tests: known content, no diagnostics (keeps both configs stable)
+    1 local M = {}
+    2       ╭────────────────────── Results ───────────────────────╮╭──────────── Grep Preview ────────────╮
+    3 functi│                                                      ││-- fixture for UI tests: known content│
+   4 ▎ -- T│                                                      ││local M = {}                          │
+    5 ▎ prin│                                                      ││                                      │
+    6 ▎ retu│                                                      ││function M.hello(name)                │
+    7 end   │                                                      ││  -- TODO: greet louder               │
+    8       │                                                      ││  print("hello " .. name)             │
+    9 return│                                                      ││  return name                         │
+~           │                                                      ││end                                   │
+~           │                                                      ││                                      │
+~           │                                                      ││return M                              │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │                                                      ││                                      │
+~           │ sample.lua                                          ││                                      │
+~           ╰──────────────────────────────────────────────────────╯│                                      │
+~           ╭───────────────────── Find Files ─────────────────────╮│                                      │
+~           │                                                1 / 1││                                      │
+~           ╰──────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+~
+~
+ sample.lua                                                                                                        1:1
