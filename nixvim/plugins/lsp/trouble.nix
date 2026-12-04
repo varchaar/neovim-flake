@@ -1,30 +1,104 @@
 {
-  plugins.trouble.enable = true;
+  plugins.trouble = {
+    enable = true;
+    settings = {
+      modes = {
+        lsp = {
+          win = {
+            position = "right";
+          };
+        };
+      };
+    };
+  };
 
+  # LazyVim editor.lua parity (trouble v3: "Trouble <mode> toggle")
   keymaps = [
     {
+      mode = "n";
       key = "<leader>xx";
-      mode = "n";
-      action = ''<cmd>TroubleToggle document_diagnostics<cr>'';
-      options.desc = "Document Diagnostics (Trouble)";
+      action = "<cmd>Trouble diagnostics toggle<cr>";
+      options.desc = "Diagnostics (Trouble)";
     }
     {
+      mode = "n";
       key = "<leader>xX";
-      mode = "n";
-      action = ''<cmd>TroubleToggle workspace_diagnostics<cr>'';
-      options.desc = "Workspace Diagnostics (Trouble)";
+      action = "<cmd>Trouble diagnostics toggle filter.buf=0<cr>";
+      options.desc = "Buffer Diagnostics (Trouble)";
     }
     {
-      key = "<leader>xL";
       mode = "n";
-      action = ''<cmd>TroubleToggle loclist<cr>'';
+      key = "<leader>cs";
+      action = "<cmd>Trouble symbols toggle<cr>";
+      options.desc = "Symbols (Trouble)";
+    }
+    {
+      mode = "n";
+      key = "<leader>cS";
+      action = "<cmd>Trouble lsp toggle<cr>";
+      options.desc = "LSP references/definitions/... (Trouble)";
+    }
+    {
+      mode = "n";
+      key = "<leader>xL";
+      action = "<cmd>Trouble loclist toggle<cr>";
       options.desc = "Location List (Trouble)";
     }
     {
-      key = "<leader>xQ";
       mode = "n";
-      action = ''<cmd>TroubleToggle quickfix<cr>'';
+      key = "<leader>xQ";
+      action = "<cmd>Trouble qflist toggle<cr>";
       options.desc = "Quickfix List (Trouble)";
+    }
+    {
+      mode = "n";
+      key = "<leader>xt";
+      action = "<cmd>Trouble todo toggle<cr>";
+      options.desc = "Todo (Trouble)";
+    }
+    {
+      mode = "n";
+      key = "<leader>xT";
+      action = "<cmd>Trouble todo toggle filter = {tag = {TODO,FIX,FIXME}}<cr>";
+      options.desc = "Todo/Fix/Fixme (Trouble)";
+    }
+    {
+      mode = "n";
+      key = "[q";
+      action = {
+        __raw = ''
+          function()
+            if require("trouble").is_open() then
+              require("trouble").prev({ skip_groups = true, jump = true })
+            else
+              local ok, err = pcall(vim.cmd.cprev)
+              if not ok then
+                vim.notify(err, vim.log.levels.ERROR)
+              end
+            end
+          end
+        '';
+      };
+      options.desc = "Previous Trouble/Quickfix Item";
+    }
+    {
+      mode = "n";
+      key = "]q";
+      action = {
+        __raw = ''
+          function()
+            if require("trouble").is_open() then
+              require("trouble").next({ skip_groups = true, jump = true })
+            else
+              local ok, err = pcall(vim.cmd.cnext)
+              if not ok then
+                vim.notify(err, vim.log.levels.ERROR)
+              end
+            end
+          end
+        '';
+      };
+      options.desc = "Next Trouble/Quickfix Item";
     }
   ];
 }

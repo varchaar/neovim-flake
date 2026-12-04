@@ -36,6 +36,7 @@ absent), so only a real pty running the wrapper binary exercises the actual UI.
 
 ## Masked lines (R5) — and why
 - `all`: clock (`[MASKED-TIME]`) — lualine renders wall time
+- `all`: `/tmp/tmp.XXXX` → `[TMPDIR]` — trouble/picker popups echo the session path
 - `sr`: statusline row → `[MASKED-SR-SL]` — pending-key echo ("s") lingers variably after grug-far opens
 - `all`: load-time footer (`[MASKED-FOOTER]`) — lazyvim prints plugin load progress with variable width
 - `all`: transient `Loading workspace`/`Progress` lines — lua_ls attach timing differs per config

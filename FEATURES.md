@@ -23,8 +23,8 @@ nixvim module exists). Grep-able module name in parentheses.
 - lua_ls, clangd (lang.clangd extra), nil_ls (nix), tsserver/vtsls, volar (vue),
   eslint, rust-analyzer (lang.rust extra), pyright-style via lsps — `plugins.lsp.servers`
 - inc-rename — `plugins.inc-rename`
-- trouble.nvim diagnostics — `plugins.trouble` (lsp/trouble.nix)
-- hmts (home-manager treesitter) — `plugins.hmts`
+- trouble.nvim diagnostics (v3 "Trouble <mode> toggle" keymaps) — `plugins.trouble` (lsp/trouble.nix)
+- hmts — dropped: crashes on nvim 0.12 treesitter API (`parent` nil) and absent from lazyvim
 
 ## Treesitter
 - treesitter core — `plugins.treesitter.enable` (nixvim/default.nix)

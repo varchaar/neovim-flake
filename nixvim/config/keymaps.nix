@@ -221,22 +221,6 @@
     }
     {
       mode = "n";
-      key = "[q";
-      action = {
-        __raw = "vim.cmd.cprev";
-      };
-      options.desc = "Previous Quickfix";
-    }
-    {
-      mode = "n";
-      key = "]q";
-      action = {
-        __raw = "vim.cmd.cnext";
-      };
-      options.desc = "Next Quickfix";
-    }
-    {
-      mode = "n";
       key = "<leader>bi";
       action = {
         __raw = ''
