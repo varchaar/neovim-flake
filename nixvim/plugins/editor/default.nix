@@ -2,6 +2,10 @@
   imports = [
     ./telescope.nix
     ./gitsigns.nix
+    ./marks.nix
+    ./flash.nix
+    ./yanky.nix
+    ./todo-comments.nix
   ];
 
   plugins = {

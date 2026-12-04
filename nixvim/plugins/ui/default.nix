@@ -11,7 +11,8 @@
   plugins = {
     noice = {
       enable = true;
-      routes = [
+      settings = {
+        routes = [
         {
           filter = {
             event = "msg_show";
@@ -40,6 +41,7 @@
         "vim.lsp.util.convert_input_to_markdown_lines" = true;
         "vim.lsp.util.stylize_markdown" = true;
         "cmp.entry.get_documentation" = true;
+      };
       };
     };
     notify = {
@@ -89,7 +91,7 @@
     };
     lualine = {
       enable = true;
-      globalstatus = true;
+      settings.globalstatus = true;
     };
   };
 }

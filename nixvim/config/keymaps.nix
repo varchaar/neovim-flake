@@ -1,4 +1,4 @@
-{helpers, ...}: {
+{...}: {
   globals.mapleader = " ";
   keymaps = [
     {
@@ -104,11 +104,7 @@
       mode = ["n" "v"];
       key = "<leader>ca";
       action =
-        helpers.mkRaw
-        /*
-        lua
-        */
-        ''vim.lsp.buf.code_action'';
+        { __raw = ''vim.lsp.buf.code_action''; };
       options = {
         desc = "Code Action";
         remap = true;

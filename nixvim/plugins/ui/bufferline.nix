@@ -1,18 +1,20 @@
-{helpers, ...}: {
+{...}: {
   plugins.bufferline = {
     enable = true;
-    alwaysShowBufferline = false;
-    diagnostics = "nvim_lsp";
-    closeCommand = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
-    rightMouseCommand = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
-    offsets = [
-      {
-        filetype = "neo-tree";
-        text = "Neo-tree";
-        highlight = "Directory";
-        text_align = "left";
-      }
-    ];
+    settings = {
+      always_show_bufferline = false;
+      diagnostics = "nvim_lsp";
+      close_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
+      right_mouse_command = {__raw = ''function(n) require("mini.bufremove").delete(n, false) end'';};
+      offsets = [
+        {
+          filetype = "neo-tree";
+          text = "Neo-tree";
+          highlight = "Directory";
+          text_align = "left";
+        }
+      ];
+    };
   };
 
   plugins.mini = {
@@ -52,26 +54,18 @@
       key = "<leader>bd";
       mode = "n";
       action =
-        helpers.mkRaw
-        /*
-        lua
-        */
-        ''
+        { __raw = ''
           function() require("mini.bufremove").delete(0, false) end
-        '';
+        ''; };
       options.desc = "Delete Buffer";
     }
     {
       key = "<leader>bD";
       mode = "n";
       action =
-        helpers.mkRaw
-        /*
-        lua
-        */
-        ''
+        { __raw = ''
           function() require("mini.bufremove").delete(0, true) end
-        '';
+        ''; };
       options.desc = "Delete Buffer (Force)";
     }
 

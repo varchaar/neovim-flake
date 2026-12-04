@@ -74,7 +74,6 @@
       };
       nixvim' = nixvim.legacyPackages.${system};
       nvim = nixvim'.makeNixvimWithModule {
-        inherit pkgs;
         module = config;
       };
     in {

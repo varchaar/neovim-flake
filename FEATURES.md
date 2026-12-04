@@ -1,0 +1,75 @@
+# LazyVim → Nixvim feature checklist
+
+Extracted from branch `lazyvim` (config/lua/**, plugins.nix, runtime.nix).
+Each item maps to an enabled nixvim module (or documented `extraPlugins` when no
+nixvim module exists). Grep-able module name in parentheses.
+
+## Core / editor behavior
+- options (LazyVim option set) — `opts` (nixvim/config/options.nix)
+- keymaps (window/buffer/code navigation) — `keymaps` (nixvim/config/keymaps.nix)
+- leader key space — `globals.mapleader`
+- luaLoader — `luaLoader.enable`
+
+## Coding
+- blink-cmp completion engine (lazyvim uses blink) — `plugins.blink-cmp` (coding/cmp.nix)
+- luasnip snippets + friendly-snippets — `plugins.luasnip` (coding/luasnip.nix)
+- mini.pairs / mini.surround (lazyvim mini-surround extra) — `plugins.mini.modules`
+- mini.ai, mini.comment, mini.bufremove, mini.indentscope — `plugins.mini.modules`
+- better-escape.nvim — `plugins.better-escape` (coding/better-escape.nix)
+- marks.nvim — `plugins.marks` (editor/marks.nix)
+
+## LSP
+- LSP core enabled — `plugins.lsp.enable` (lsp/default.nix)
+- lua_ls, clangd (lang.clangd extra), nil_ls (nix), tsserver/vtsls, volar (vue),
+  eslint, rust-analyzer (lang.rust extra), pyright-style via lsps — `plugins.lsp.servers`
+- inc-rename — `plugins.inc-rename`
+- trouble.nvim diagnostics — `plugins.trouble` (lsp/trouble.nix)
+- hmts (home-manager treesitter) — `plugins.hmts`
+
+## Treesitter
+- treesitter core — `plugins.treesitter.enable` (nixvim/default.nix)
+- treesitter textobjects select/swap/move keymaps — `plugins.treesitter-settings`-free
+  keymaps via `plugins.treesitter` (treesitter keymaps file)
+- vim-illuminate — `plugins.illuminate` (editor/default.nix)
+
+## Formatting / linting
+- conform.nvim formatters (lua, nix, js/ts/vue, rust, json=jq, markdown=markdownlint,
+  prettier w/ config-only) — `plugins.conform-nvim` (formatting/conform.nix)
+
+## Git
+- gitsigns with hunk keymaps — `plugins.gitsigns` (editor/gitsigns.nix)
+- lazygit integration — extraPlugins lazygit.nvim + `<leader>gg>` (ui/lazygit.nix)
+
+## UI
+- dashboard (buttons, header) — `plugins.alpha` theme=dashboard (ui/alpha.nix)
+- colorscheme kanagawa (+ dracula/tokyonight/vscode available) — `colorschemes.kanagawa`
+- lualine statusline globalstatus — `plugins.lualine`
+- bufferline (pin/close/next keymaps, mini.bufremove close) — `plugins.bufferline`
+- noice.nvim (presets, routes, lsp override) — `plugins.noice`
+- nvim-notify — `plugins.notify`
+- which-key (folder labels) — `plugins.which-key`
+- dressing.nvim — extraPlugins dressing (ui/dressing.nix; module exists, via extraPlugins)
+- indent-blankline + mini.indentscope — `plugins.indent-blankline`
+- neo-tree explorer — `plugins.neo-tree` (nixvim/default.nix)
+- flash jump — `plugins.flash` (editor/flash.nix)
+- snacks picker/navigator alternative: telescope + fzf-native — `plugins.telescope`
+  (editor/telescope.nix; lazyvim uses snacks_picker, nixvim uses telescope+fzf)
+
+## Editing / utilities
+- yanky.nvim yank ring — `plugins.yanky` (editor/yanky.nix)
+- todo-comments — `plugins.todo-comments` (editor/todo-comments.nix)
+- persistence.nvim sessions + keymaps — `plugins.persistence` (util/persistence.nix)
+- nix-develop — `plugins.nix-develop` (util/nix-develop.nix)
+- neorg (notes workspace, concealer, tangle, export, dirman) — extraPlugins + setup
+  (neorg.nix; no nixvim module)
+
+## Runtime tools
+- ripgrep, fd, lazygit, stylua, alejandra, prettierd, rustfmt, jq — `extraPackages` / pkgs
+- mason disabled → servers provided by nix — (implicit; no mason modules enabled)
+
+## Not replicated (no nixvim equivalent, niche)
+- codesettings.nvim (vscode settings loader) — skipped, requires vscode-specific
+  workflows; no nixvim module.
+- chameleon.nvim (terminal bg theme swap) — skipped; colorscheme handled by
+  colorschemes.kanagawa.
+- pokemon.nvim header/pokedex — skipped; pokemon-vim absent from vimPlugins, static dashboard used.

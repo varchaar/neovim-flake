@@ -1,71 +1,52 @@
 {
   pkgs,
-  config,
-  helpers,
   ...
 }: {
-  extraPlugins = [
-    pkgs.neovimPlugins.conform-nvim
-  ];
+  plugins.conform-nvim = {
+    enable = true;
+
+    settings = {
+      formatters_by_ft = {
+        lua = [ "stylua" ];
+        nix = [ "nixfmt" ];
+        javascript = [ [ "prettierd" "prettier" ] ];
+        typescriptreact = [ [ "prettierd" "prettier" ] ];
+        typescript = [ [ "prettierd" "prettier" ] ];
+        vue = [ [ "prettierd" "prettier" ] ];
+        rust = [ "rustfmt" ];
+        json = [ "jq" ];
+        markdown = [ "markdownlint" ];
+      };
+
+      format_on_save =
+        { __raw = ''
+          function(bufnr)
+            if vim.g.autoformat or vim.b[bufnr].autoformat then
+              return { timeout_ms = 500, lsp_fallback = true }
+            end
+            return
+          end
+        ''; };
+    };
+  };
 
   extraPackages = with pkgs; [
     stylua
     alejandra
     prettierd
     rustfmt
+    jq
+    markdownlint-cli
+    nixfmt-rfc-style
   ];
 
-  keymaps = [
-    {
-      mode = "n";
-      key = "<leader>cf";
-      action =
-        helpers.mkRaw
-        /*
-        lua
-        */
-        ''
-          function ()
-            require("conform").format()
-          end
-        '';
-      options = {
-        desc = "Format";
-      };
-    }
-  ];
-
+  # lazyvim parity: autoformat on by default
   extraConfigLua =
-    /*
-    lua
-    */
     ''
-      require("conform").setup({
-        formatters_by_ft = {
-          lua = { "stylua" },
-          nix = { "alejandra" },
-          -- Use a sub-list to run only the first available formatter
-          javascript = { { "prettierd", "prettier" } },
-          typescriptreact = { { "prettierd", "prettier" } },
-          typescript = { { "prettierd", "prettier" } },
-          vue = { { "prettierd", "prettier" } },
-          rust = { "rustfmt" },
-        },
-      })
-
-      require("conform").setup({
-        format_on_save = function(bufnr)
-          -- Disable with a global or buffer-local variable
-          if vim.g.autoformat or vim.b[bufnr].autoformat then
-            return { timeout_ms = 500, lsp_fallback = true }
-          end
-          return
-        end,
-      })
+      vim.g.autoformat = true
 
       vim.api.nvim_create_user_command("FormatOnSaveToggle", function(args)
         if args.bang then
-          -- FormatDisable! will disable formatting just for this buffer
           vim.b.autoformat = not vim.b.autoformat
         else
           vim.g.autoformat = not vim.g.autoformat
@@ -75,4 +56,28 @@
         bang = true,
       })
     '';
+
+  keymaps = [
+    {
+      mode = "n";
+      key = "<leader>cf";
+      action =
+        { __raw = ''
+          function ()
+            require("conform").format()
+          end
+        ''; };
+      options = {
+        desc = "Format";
+      };
+    }
+    {
+      mode = "n";
+      key = "<leader>uF";
+      action = "<cmd>FormatOnSaveToggle<cr>";
+      options = {
+        desc = "Toggle autoformat-on-save";
+      };
+    }
+  ];
 }

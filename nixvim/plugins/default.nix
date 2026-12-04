@@ -6,5 +6,6 @@
     ./ui
     ./util
     ./formatting
+    ./lang
   ];
 }

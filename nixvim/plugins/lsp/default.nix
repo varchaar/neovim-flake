@@ -1,4 +1,4 @@
-{pkgs, helpers, ...}: {
+{pkgs, ...}: {
   imports = [
     ./trouble.nix
   ];
@@ -50,7 +50,7 @@
     {
       mode = ["n"];
       key = "gd";
-      action = helpers.mkRaw /*lua*/ "function() require(\"telescope.builtin\").lsp_definitions({ reuse_win = true }) end";
+      action = { __raw = "function() require(\"telescope.builtin\").lsp_definitions({ reuse_win = true }) end"; };
       options = {desc = "Goto Definition";};
     }
     {
@@ -62,47 +62,47 @@
     {
       mode = ["n"];
       key = "gD";
-      action = helpers.mkRaw /*lua*/ "vim.lsp.buf.declaration";
+      action = { __raw = "vim.lsp.buf.declaration"; };
       options = {desc = "Goto Declaration";};
     }
     {
       mode = ["n"];
       key = "gI";
-      action = helpers.mkRaw /*lua*/ "function() require(\"telescope.builtin\").lsp_implementations({ reuse_win = true }) end";
+      action = { __raw = "function() require(\"telescope.builtin\").lsp_implementations({ reuse_win = true }) end"; };
       options = {desc = "Goto Implementation";};
     }
     {
       mode = ["n"];
       key = "gy";
-      action = helpers.mkRaw /*lua*/ "function() require(\"telescope.builtin\").lsp_type_definitions({ reuse_win = true }) end";
+      action = { __raw = "function() require(\"telescope.builtin\").lsp_type_definitions({ reuse_win = true }) end"; };
       options = {desc = "Goto T[y]pe Definition";};
     }
     {
       mode = ["n"];
       key = "K";
-      action = helpers.mkRaw /*lua*/ "vim.lsp.buf.hover";
+      action = { __raw = "vim.lsp.buf.hover"; };
       options = {desc = "Hover";};
     }
     {
       mode = ["n"];
       key = "gK";
-      action = helpers.mkRaw /*lua*/ "vim.lsp.buf.signature_help";
+      action = { __raw = "vim.lsp.buf.signature_help"; };
       options = {desc = "Signature Help";};
     }
     {
       mode = ["i"];
       key = "<c-k>";
-      action = helpers.mkRaw /*lua*/ "vim.lsp.buf.signature_help";
+      action = { __raw = "vim.lsp.buf.signature_help"; };
       options = {desc = "Signature Help";};
     }
     {
       mode = ["n"];
       key = "<leader>cr";
-      action = helpers.mkRaw /*lua*/ ''
+      action = { __raw = ''
         function()
           local inc_rename = require("inc_rename")
           return ":" .. inc_rename.config.cmd_name .. " " .. vim.fn.expand("<cword>")
-        end'';
+        end''; };
       options = {
         desc = "Rename Symbol";
         expr = true;

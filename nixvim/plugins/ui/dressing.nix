@@ -1,13 +1,5 @@
 {
-  pkgs,
-  config,
-  ...
-}: {
-  extraPlugins = [
-   pkgs.vimPlugins.dressing-nvim 
-  ];
-
-  extraConfigLua = ''
-    require('dressing').setup({})
-  '';
+  plugins.dressing = {
+    enable = true;
+  };
 }

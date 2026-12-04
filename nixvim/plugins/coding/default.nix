@@ -1,6 +1,8 @@
 { pkgs, ... }: {
   imports = [
     ./cmp.nix
+    ./luasnip.nix
+    ./better-escape.nix
   ];
   extraPlugins = [
     pkgs.vimPlugins.friendly-snippets
