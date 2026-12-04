@@ -17,4 +17,24 @@
 [MASKED-HEADER]
 [MASKED-HEADER]
 [MASKED-HEADER]
-                                     Find file                                     f
+                                    Find File                                      f
+
+                                    New File                                       n
+
+                                    Find Text                                      g
+
+                                    Recent Files                                   r
+
+                                    Config                                         c
+
+                                    Restore Session                                s
+
+                                   󰐝 Pokédex                                        p
+
+                                    Quit                                           q
+
+~
+~
+~
+~
+ NORMAL  [No Name] [-]                                                                          alpha  57%   [MASKED-TIME]

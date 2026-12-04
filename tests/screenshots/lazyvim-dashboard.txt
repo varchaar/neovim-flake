@@ -18,3 +18,19 @@
 [MASKED-HEADER]
 [MASKED-HEADER]
                                 Find File                                               f
+
+                                New File                                                n
+
+                                Find Text                                               g
+
+                                Recent Files                                            r
+
+                                Config                                                  c
+
+                                Restore Session                                         s
+
+                              󰐝  Pokédex                                                 p
+
+                                Quit                                                    q
+
+                                        ⚡ Neovim loaded 7/46 plugins in [MASKED-MS]ms

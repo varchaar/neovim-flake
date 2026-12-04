@@ -35,6 +35,7 @@ absent), so only a real pty running the wrapper binary exercises the actual UI.
 
 ## Masked lines (R5) — and why
 - `all`: clock (`[MASKED-TIME]`) — lualine renders wall time
+- `all`: load-time footer (`in [MASKED-MS]ms`) — lazyvim prints plugin load timing
 - `all`: transient `Loading workspace`/`Progress` lines — lua_ls attach timing differs per config
 - `dashboard`: header before the first "Find file" → `[MASKED-HEADER]` — pokemon art is random
 - `whichkey`: text left of the first `➜` stripped — the header row above the popup (pokemon + buttons) is random

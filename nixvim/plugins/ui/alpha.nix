@@ -25,14 +25,14 @@
     dashboard.section.header.val = pokemon.header()
 
     dashboard.section.buttons.val = {
-      dashboard.button("f", " " .. " Find file", ":Telescope find_files <CR>"),
-      dashboard.button("n", " " .. " New file", ":ene <BAR> startinsert <CR>"),
-      dashboard.button("r", " " .. " Recent files", ":Telescope oldfiles <CR>"),
-      dashboard.button("g", " " .. " Find text", ":Telescope live_grep <CR>"),
-      dashboard.button("c", " " .. " Config", ":e ~/.dotfiles <CR>"),
-      dashboard.button("s", " " .. " Restore Session", [[:lua require("persistence").load() <cr>]]),
-      dashboard.button("p", "󰐝 " .. " Open Pokedex", ":PokemonTogglePokedex <CR>"),
-      dashboard.button("q", " " .. " Quit", ":qa<CR>"),
+      dashboard.button("f", " " .. "Find File", ":Telescope find_files <CR>"),
+      dashboard.button("n", " " .. "New File", ":ene <BAR> startinsert <CR>"),
+      dashboard.button("g", " " .. "Find Text", ":Telescope live_grep <CR>"),
+      dashboard.button("r", " " .. "Recent Files", ":Telescope oldfiles <CR>"),
+      dashboard.button("c", " " .. "Config", ":e ~/.dotfiles <CR>"),
+      dashboard.button("s", " " .. "Restore Session", [[:lua require("persistence").load() <cr>]]),
+      dashboard.button("p", "󰐝 " .. "Pokédex", ":PokemonTogglePokedex <CR>"),
+      dashboard.button("q", " " .. "Quit", ":qa<CR>"),
     }
     for _, button in ipairs(dashboard.section.buttons.val) do
       button.opts.hl = "AlphaButtons"

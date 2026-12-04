@@ -58,10 +58,10 @@ send_seq() {
 mask() {
   local case=$1
   case $case in
-    dashboard) awk '{l[NR]=$0} /[Ff]ind [Ff]ile/{m=NR;exit} END{for(i=1;i<m;i++)print "[MASKED-HEADER]"; for(i=m;i<=NR;i++)print l[i]}' ;;
+    dashboard) awk '/[Ff]ind [Ff]ile/{m=1} {if(!m) print "[MASKED-HEADER]"; else print}' ;;
     whichkey) awk '/➜/{f=1} f' | sed -E 's/^[^➜]*//' ;;
     *) cat ;;
-  esac | sed -E 's/[0-9]{1,2}:[0-9]{2}/[MASKED-TIME]/' | grep -v 'Loading workspace\|Progress'
+  esac | sed -E 's/[0-9]{1,2}:[0-9]{2}/[MASKED-TIME]/; s/in [0-9.]+ms/in [MASKED-MS]ms/' | grep -v 'Loading workspace\|Progress'
 }
 
 settle() { # wait until LSP spinner (if any) finishes; predicate not sleep (R3)
