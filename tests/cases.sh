@@ -15,4 +15,5 @@ CASES=(
   "grep|fixture|Space;/"
   "sr|fixture|Space;s;r"
   "xx|fixture|Space;x;x"
+  "tsx|tsx|"
 )

@@ -1,0 +1,40 @@
+   1   interface CardWithSubsectionProps {
+   1   │ subsection?: React.ReactNode;
+   2   │ className?: string;
+   3   │ children: React.ReactNode;
+   4   }
+   5
+   6   function CardWithSubsection({
+   7   │ subsection,
+   8   │ className,
+   9   │ children,
+  10   }: CardWithSubsectionProps) {
+  11   │ return (
+  12   │ │ <Box className={cn(wrapper)}>
+  13   │ │ │ <Card
+  14   │ │ │ │ className={cn(
+  15   │ │ │ │ │ "w-full not-last:rounded-b-none",
+  16   │ │ │ │ │ className,
+  17   │ │ │ │ │ names.card
+  18   │ │ │ │ )}
+  19   │ │ │ >
+  20   │ │ │ │ {children}
+  21   │ │ │ </Card>
+  22   │ │ │
+  23   │ │ │ {subsection ? (
+  24   │ │ │ │ <Box className={cn("rounded-b-md bg-zinc-50")}>
+  25   │ │ │ │ │ {subsection}
+  26   │ │ │ │ </Box>
+  27   │ │ │ ) : null}
+  28   │ │ </Box>
+  29   │ );
+  30   }
+  31
+  32   CardWithSubsection.displayName = "CardWithSubsection";
+  33
+  34   export { CardWithSubsection };
+
+
+
+
+ NORMAL    sample.tsx                                                                           Top   1:1    [MASKED-TIME]

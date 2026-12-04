@@ -22,7 +22,7 @@ export XDG_CONFIG_HOME=$TMP/config XDG_DATA_HOME=$TMP/data XDG_STATE_HOME=$TMP/s
 mkdir -p "$TMP/config" "$TMP/data" "$TMP/state" "$TMP/cache"
 # fixtures run from an isolated non-git dir: telescope find_files falls back to cwd
 # (no volatile repo file list), gitsigns finds no repo (stable sign column)
-mkdir -p "$TMP/fixtures" && cp "$HERE/fixtures/sample.lua" "$HERE/fixtures/sample.txt" "$TMP/fixtures/"
+mkdir -p "$TMP/fixtures" && cp "$HERE/fixtures/sample.lua" "$HERE/fixtures/sample.txt" "$HERE/fixtures/sample.tsx" "$TMP/fixtures/"
 export TERM=xterm-256color LANG=C.UTF-8
 unset GIT_DIR GIT_WORK_TREE
 
@@ -93,7 +93,7 @@ fail=0
 for c in "${CASES[@]}"; do
   IFS='|' read -r name pre keys <<< "$c"
   [ -n "${CASE_OVERRIDE:-}" ] && [ "$name" != "$CASE_OVERRIDE" ] && continue
-  file=""; case "$pre" in fixture) file="$TMP/fixtures/sample.lua";; txt) file="$TMP/fixtures/sample.txt";; esac
+  file=""; case "$pre" in fixture) file="$TMP/fixtures/sample.lua";; txt) file="$TMP/fixtures/sample.txt";; tsx) file="$TMP/fixtures/sample.tsx";; esac
 
   n=$(take_shot nixvim "$NIXVIM" "$file" "$keys" | mask "$name")
   l=$(take_shot lazyvim "$LAZYVIM" "$file" "$keys" | mask "$name")

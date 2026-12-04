@@ -1,0 +1,40 @@
+  1   interface CardWithSubsectionProps {
+E   1 ▎ subsection?: React.ReactNode;
+    2 ▎ className?: string;
+E   3 ▎ children: React.ReactNode;
+    4 }
+    5
+    6 function CardWithSubsection({
+    7 ▎ subsection,
+    8 ▎ className,
+    9 ▎ children,
+   10 }: CardWithSubsectionProps) {
+   11 ▎ return (
+E  12 ▎ ▎ <Box className={cn(wrapper)}>
+E  13 ▎ ▎ ▎ <Card
+E  14 ▎ ▎ ▎ ▎ className={cn(
+   15 ▎ ▎ ▎ ▎ ▎ "w-full not-last:rounded-b-none",
+   16 ▎ ▎ ▎ ▎ ▎ className,
+E  17 ▎ ▎ ▎ ▎ ▎ names.card
+   18 ▎ ▎ ▎ ▎ )}
+   19 ▎ ▎ ▎ >
+   20 ▎ ▎ ▎ ▎ {children}
+E  21 ▎ ▎ ▎ </Card>
+   22 ▎ ▎ ▎
+   23 ▎ ▎ ▎ {subsection ? (
+E  24 ▎ ▎ ▎ ▎ <Box className={cn("rounded-b-md bg-zinc-50")}>
+   25 ▎ ▎ ▎ ▎ ▎ {subsection}
+E  26 ▎ ▎ ▎ ▎ </Box>
+   27 ▎ ▎ ▎ ) : null}
+E  28 ▎ ▎ </Box>
+   29 ▎ );
+   30 }
+   31
+   32 CardWithSubsection.displayName = "CardWithSubsection";
+   33
+   34 export { CardWithSubsection };
+~
+~
+~
+~                                                                   ✔ Analyzing 'sample.tsx' and its dependencies vtsls
+ NORMAL  sample.tsx                                                       utf-8     typescriptreact  Top    1:1
