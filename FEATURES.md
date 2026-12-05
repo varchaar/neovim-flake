@@ -68,6 +68,10 @@ nixvim module exists). Grep-able module name in parentheses.
 - neorg (notes workspace, concealer, tangle, export, dirman) — `plugins.neorg` (neorg.nix)
 
 ## Batch 2 parity (lazyvim behavior matching)
+- lazy loading via `plugins.lz-n` with per-plugin `lazyLoad.settings` triggers
+  (VeryLazy→"User DeferredUIEnter", LazyFile→BufReadPre, cmd triggers for
+  trouble/grug-far/todo-comments/conform); telescope stays eager (fzf-native dep)
+  — lazy-loading.nix + per-plugin files
 - grug-far search & replace (`<leader>sr`, transient, filetype prefill) — `plugins.grug-far` (editor/grug-far.nix)
 - nvim-web-devicons colored file icons — `plugins.web-devicons` (ui/web-devicons.nix)
 - snacks picker keymaps (`, / <space> fb fB ff fF fc fg fr fR fp gd gs gS sb sB sg sG sw sW s" s/ sa sc sC sd sD sh sH si sj sk sl sm sM sR sq su sp uC ? <c-w><space> ` . ; E) — ui/snacks.nix (lazyvim snacks_picker extra)

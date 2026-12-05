@@ -1,6 +1,10 @@
 {
   plugins.gitsigns = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.event = "BufReadPre";
+    };
     settings = {
       on_attach = ''
         function(buffer)

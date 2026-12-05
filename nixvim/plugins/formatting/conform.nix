@@ -4,6 +4,13 @@
 }: {
   plugins.conform-nvim = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings = {
+        cmd = [ "ConformInfo" ];
+        event = "BufReadPre";
+      };
+    };
 
     settings = {
       formatters_by_ft = {

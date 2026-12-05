@@ -2,8 +2,20 @@
   plugins = {
     friendly-snippets.enable = true;
     ts-context-commentstring.enable = true;
+    ts-context-commentstring.lazyLoad = {
+      enable = true;
+      settings.event = "User DeferredUIEnter";
+    };
     ts-comments.enable = true;
+    ts-comments.lazyLoad = {
+      enable = true;
+      settings.event = "User DeferredUIEnter";
+    };
     ts-autotag.enable = true;
+    ts-autotag.lazyLoad = {
+      enable = true;
+      settings.event = "BufReadPre";
+    };
 
     #     luasnip = {
     #       enable = true;

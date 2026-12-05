@@ -1,6 +1,16 @@
 {
   plugins.todo-comments = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings = {
+        cmd = [
+          "TodoTrouble"
+          "TodoTelescope"
+        ];
+        event = "BufReadPre";
+      };
+    };
     settings = {
       keywords = {
         FIX = {

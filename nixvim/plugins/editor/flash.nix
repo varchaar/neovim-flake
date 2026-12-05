@@ -1,6 +1,10 @@
 {...}: {
   plugins.flash = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.event = "User DeferredUIEnter";
+    };
     settings = {
       jump.autojump = true;
       label.style = "overlay";

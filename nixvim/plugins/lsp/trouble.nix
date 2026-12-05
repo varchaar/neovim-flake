@@ -1,6 +1,10 @@
 {
   plugins.trouble = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.cmd = [ "Trouble" ];
+    };
     settings = {
       modes = {
         lsp = {

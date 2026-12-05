@@ -1,6 +1,13 @@
 {
   plugins.grug-far = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.cmd = [
+        "GrugFar"
+        "GrugFarWithin"
+      ];
+    };
     settings.headerMaxWidth = 80;
   };
 

@@ -1,6 +1,10 @@
 {...}: {
   plugins.bufferline = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.event = "User DeferredUIEnter";
+    };
     settings = {
       options = {
         always_show_bufferline = false;

@@ -11,6 +11,10 @@
   plugins = {
     noice = {
       enable = true;
+      lazyLoad = {
+        enable = true;
+        settings.event = "User DeferredUIEnter";
+      };
       settings = {
         routes = [
         {
@@ -49,6 +53,10 @@
     };
     which-key = {
       enable = true;
+      lazyLoad = {
+        enable = true;
+        settings.event = "User DeferredUIEnter";
+      };
       settings = {
         preset = {
           __raw = ''
@@ -155,6 +163,10 @@
     };
     lualine = {
       enable = true;
+      lazyLoad = {
+        enable = true;
+        settings.event = "User DeferredUIEnter";
+      };
       settings = {
         globalstatus = true;
         # LazyVim ui.lua parity: their setup sets laststatus via lualine_laststatus and
