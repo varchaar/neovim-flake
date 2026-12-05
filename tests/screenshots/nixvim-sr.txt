@@ -1,40 +1,40 @@
-  1   -- fixture for UI tests: known content, no diagnostics (keeps both configs stable)
-    1 local M = {}                                                   ╭───────────────────   Error ───────────────────╮
-    2                                                                │ E5108: Lua: /nix/store/czvpj501rihfylg96k3gmh0…│
-    3 function M.hello(name)                                         │   no field package.preload'grug-far'           │
-   4 │ -- TODO: greet louder                                        │   cache_loader: module 'grug-far' not found    │
-    5 │ print("hello " .. name)                                      │   cache_loader_lib: module 'grug-far' not foun…│
-    6 │ return name                                                  │   no file '/nix/store/3d674wyssmdjvnbj60q60vxd…│
-    7 end                                                            │   no file '/nix/store/3d674wyssmdjvnbj60q60vxd…│
-    8                                                                │   no file '/nix/store/3d674wyssmdjvnbj60q60vxd…│
-    9 return M                                                       │ stack traceback:                               │
-~                                                                    │   C: in function 'require'                     │
-~                                                                    │   /nix/store/czvpj501rihfylg96k3gmh04s1kfcpbx-…│
-~                                                                    ╰────────────────────────────────────────────────╯
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
+  1   -- fixture for UI tests: known content, no diagnostic│ Help g?    Replace <localleader>r ...
+    1 local M = {}                                         │
+    2                                                      │  Search:
+    3 function M.hello(name)                               │   e.g. foo   foo([a-z0-9]*)   fun\(
+   4 │ -- TODO: greet louder                              │  Replace:
+    5 │ print("hello " .. name)                            │   e.g. bar   ${1}_foo   $$MY_ENV_VAR
+    6 │ return name                                        │  Files Filter:
+    7 end                                                  │   *.lua
+    8                                                      │ 󰮚 Flags:
+    9 return M                                             │   e.g. --help --ignore-case (-i) --replace= (empty repla ..
+~                                                          │  Paths:
+~                                                          │   e.g. /foo/bar   ../   ./hello\ world/   ./src/foo.lua  ..
+~                                                          │
+~                                                          │ 󱩾  ⟪ ripgrep ⟫─────────────────────────────────────────────
+~                                                          │
+~                                                          │
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
+~                                                          │~
 [MASKED-SR-SL]
