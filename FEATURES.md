@@ -45,6 +45,8 @@ nixvim module exists). Grep-able module name in parentheses.
 - chameleon.nvim (kitty background sync; setup("0.8", "5")) — extraPlugins (ui/chameleon.nix)
 
 ## UI
+- catppuccin-mocha wavy diagnostic underlines (`lsp_styles.underlines = undercurl`,
+  LazyVim colorscheme.lua parity) — config/colorscheme.nix
 - dashboard (buttons, header) — `plugins.alpha` theme=dashboard (ui/alpha.nix)
 - colorscheme kanagawa (+ dracula/tokyonight/vscode available) — `colorschemes.kanagawa`
 - lualine statusline globalstatus — `plugins.lualine`
