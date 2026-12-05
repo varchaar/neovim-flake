@@ -500,6 +500,289 @@
       };
       options.desc = "Toggle Terminal";
     }
+    # --- LazyVim toggle options (config/keymaps.lua parity) ---
+    {
+      mode = "n";
+      key = "<leader>ud";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.diagnostics():toggle() end
+        '';
+      };
+      options.desc = "Toggle Diagnostics";
+    }
+    {
+      mode = "n";
+      key = "<leader>ul";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.line_number():toggle() end
+        '';
+      };
+      options.desc = "Toggle Line Number";
+    }
+    {
+      mode = "n";
+      key = "<leader>uw";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.option("wrap", { name = "Wrap" }):toggle() end
+        '';
+      };
+      options.desc = "Toggle Wrap";
+    }
+    {
+      mode = "n";
+      key = "<leader>us";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.option("spell", { name = "Spelling" }):toggle() end
+        '';
+      };
+      options.desc = "Toggle Spelling";
+    }
+    {
+      mode = "n";
+      key = "<leader>uc";
+      action = {
+        __raw = ''
+          function()
+            Snacks.toggle.option("conceallevel", {
+              off = 0,
+              on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2,
+              name = "Conceal Level",
+            }):toggle()
+          end
+        '';
+      };
+      options.desc = "Toggle Conceal Level";
+    }
+    {
+      mode = "n";
+      key = "<leader>uA";
+      action = {
+        __raw = ''
+          function()
+            Snacks.toggle.option("showtabline", {
+              off = 0,
+              on = vim.o.showtabline > 0 and vim.o.showtabline or 2,
+              name = "Tabline",
+            }):toggle()
+          end
+        '';
+      };
+      options.desc = "Toggle Tabline";
+    }
+    {
+      mode = "n";
+      key = "<leader>uT";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.treesitter():toggle() end
+        '';
+      };
+      options.desc = "Toggle Diagnostics with Treesitter";
+    }
+    {
+      mode = "n";
+      key = "<leader>ub";
+      action = {
+        __raw = ''
+          function()
+            Snacks.toggle.option("background", {
+              off = "light",
+              on = "dark",
+              name = "Dark Background",
+            }):toggle()
+          end
+        '';
+      };
+      options.desc = "Toggle Dark Background";
+    }
+    {
+      mode = "n";
+      key = "<leader>uD";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.dim():toggle() end
+        '';
+      };
+      options.desc = "Toggle Dim";
+    }
+    {
+      mode = "n";
+      key = "<leader>ua";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.animate():toggle() end
+        '';
+      };
+      options.desc = "Toggle Animation";
+    }
+    {
+      mode = "n";
+      key = "<leader>ug";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.indent():toggle() end
+        '';
+      };
+      options.desc = "Toggle Indent Guidestyle";
+    }
+    {
+      mode = "n";
+      key = "<leader>uS";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.scroll():toggle() end
+        '';
+      };
+      options.desc = "Toggle Smooth Scroll";
+    }
+    {
+      mode = "n";
+      key = "<leader>uh";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.inlay_hints():toggle() end
+        '';
+      };
+      options.desc = "Toggle Virtual Text";
+    }
+    {
+      mode = "n";
+      key = "<leader>ui";
+      action = {
+        __raw = ''
+          function() vim.show_pos() end
+        '';
+      };
+      options.desc = "Inspect Position";
+    }
+    {
+      mode = "n";
+      key = "<leader>uI";
+      action = {
+        __raw = ''
+          function()
+            vim.treesitter.inspect_tree()
+            vim.api.nvim_input("I")
+          end
+        '';
+      };
+      options.desc = "Inspect Tree";
+    }
+    {
+      mode = "n";
+      key = "<leader>uZ";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.zoom():toggle() end
+        '';
+      };
+      options.desc = "Toggle Zoom";
+    }
+    {
+      mode = "n";
+      key = "<leader>uz";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.zen():toggle() end
+        '';
+      };
+      options.desc = "Toggle Zen Mode";
+    }
+    {
+      mode = "n";
+      key = "<leader>wm";
+      action = {
+        __raw = ''
+          function() Snacks.toggle.zoom():toggle() end
+        '';
+      };
+      options.desc = "Toggle Zoom";
+    }
+    {
+      mode = "n";
+      key = "<leader>qq";
+      action = "<cmd>qa<cr>";
+      options.desc = "Quit All";
+    }
+    # --- LazyVim git picker keys (editor.lua parity) ---
+    {
+      mode = "n";
+      key = "<leader>gL";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_log({ cwd = vim.fn.getcwd() }) end
+        '';
+      };
+      options.desc = "Git Log (cwd)";
+    }
+    {
+      mode = "n";
+      key = "<leader>gl";
+      action = {
+        __raw = ''
+          function()
+            local ok, root = pcall(Snacks.git.get_root)
+            require("snacks").picker.git_log({ cwd = ok and root or vim.fn.getcwd() })
+          end
+        '';
+      };
+      options.desc = "Git Log";
+    }
+    {
+      mode = "n";
+      key = "<leader>gf";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_log_file() end
+        '';
+      };
+      options.desc = "Git Current File History";
+    }
+    {
+      mode = "n";
+      key = "<leader>gb";
+      action = {
+        __raw = ''
+          function() require("snacks").picker.git_log_line() end
+        '';
+      };
+      options.desc = "Git Blame Line";
+    }
+    {
+      mode = [
+        "n"
+        "x"
+      ];
+      key = "<leader>gB";
+      action = {
+        __raw = ''
+          function() require("snacks").gitbrowse() end
+        '';
+      };
+      options.desc = "Git Browse (open)";
+    }
+    {
+      mode = [
+        "n"
+        "x"
+      ];
+      key = "<leader>gY";
+      action = {
+        __raw = ''
+          function()
+            require("snacks").gitbrowse({
+              open = function(url) vim.fn.setreg("+", url) end,
+              notify = false,
+            })
+          end
+        '';
+      };
+      options.desc = "Git Browse (copy)";
+    }
     # --- lazygit via snacks (LazyVim keymaps.lua parity; sets NVIM env so
     #     open-file inside lazygit uses the parent instance) ---
     {

@@ -154,7 +154,31 @@
     };
     lualine = {
       enable = true;
-      settings.globalstatus = true;
+      settings = {
+        globalstatus = true;
+        # LazyVim ui.lua parity: their setup sets laststatus via lualine_laststatus and
+        # these sections (mode/branch/diagnostics/progress/location).
+        options = {
+          icons_enabled = true;
+          component_separators = "|";
+          section_separators = "";
+          disabled_filetypes = {
+            winbar = [
+              "snacks_picker"
+              "snacks_notif"
+            ];
+          };
+        };
+        sections = {
+          lualine_a = [ "mode" ];
+          lualine_b = [ "branch" ];
+          lualine_c = [ "diagnostics" ];
+          lualine_x = [ "diff" ];
+          lualine_y = [ "progress" ];
+          lualine_z = [ "location" ];
+        };
+        tabline = { };
+      };
     };
   };
 }

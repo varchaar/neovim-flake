@@ -20,6 +20,7 @@
       pumblend = 10; # Popup blend
       pumheight = 10; # Maximum number of entries in a popup
       relativenumber = true; # Relative line numbers
+      ruler = false; # LazyVim: position shown in statusline instead
       scrolloff = 4; # Lines of context
       #sessionoptions = { "buffers", "curdir", "tabpages", "winsize" }
       # LazyVim core options.lua (line: opt.sessionoptions = ...) — excludes blank/winpos/

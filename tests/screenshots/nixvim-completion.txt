@@ -37,4 +37,4 @@
 ~
 ~
 ~
- INSERT  sample.txt [+]                                                              utf-8    󰈙 text  Top    1:6
+ INSERT                                                                                                     Top    1:6
