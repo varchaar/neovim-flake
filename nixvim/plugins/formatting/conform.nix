@@ -16,10 +16,13 @@
       formatters_by_ft = {
         lua = [ "stylua" ];
         nix = [ "nixfmt" ];
-        javascript = [ [ "prettierd" "prettier" ] ];
-        typescriptreact = [ [ "prettierd" "prettier" ] ];
-        typescript = [ [ "prettierd" "prettier" ] ];
-        vue = [ [ "prettierd" "prettier" ] ];
+        # conform v9 dropped the nested {prettierd, prettier} fallback syntax;
+        # prettierd ships in extraPackages so a single entry suffices
+        javascript = [ "prettierd" ];
+        javascriptreact = [ "prettierd" ];
+        typescriptreact = [ "prettierd" ];
+        typescript = [ "prettierd" ];
+        vue = [ "prettierd" ];
         rust = [ "rustfmt" ];
         json = [ "jq" ];
         markdown = [ "markdownlint" ];
