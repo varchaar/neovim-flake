@@ -10,6 +10,10 @@
       url = "github:ColaMint/pokemon.nvim";
       flake = false;
     };
+    plugin_chameleon-nvim = {
+      url = "github:varchaar/chameleon.nvim";
+      flake = false;
+    };
   };
 
   outputs =
@@ -30,6 +34,11 @@
                   pname = "pokemon-nvim";
                   version = "master";
                   src = inputs.plugin_pokemon-nvim;
+                };
+                chameleon-nvim = prev.vimUtils.buildVimPlugin {
+                  pname = "chameleon-nvim";
+                  version = "master";
+                  src = inputs.plugin_chameleon-nvim;
                 };
               };
             })

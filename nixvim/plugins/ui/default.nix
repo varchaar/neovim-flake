@@ -2,6 +2,7 @@
   imports = [
     ./alpha.nix
     ./bufferline.nix
+    ./chameleon.nix
     ./dressing.nix
     ./snacks.nix
     ./web-devicons.nix

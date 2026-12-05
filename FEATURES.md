@@ -39,6 +39,7 @@ nixvim module exists). Grep-able module name in parentheses.
 ## Git
 - gitsigns with hunk keymaps — `plugins.gitsigns` (editor/gitsigns.nix)
 - lazygit via `Snacks.lazygit` (parent-nvim file opening) — `plugins.snacks` keymaps (ui/snacks.nix)
+- chameleon.nvim (kitty background sync; setup("0.8", "5")) — extraPlugins (ui/chameleon.nix)
 
 ## UI
 - dashboard (buttons, header) — `plugins.alpha` theme=dashboard (ui/alpha.nix)
