@@ -12,9 +12,12 @@ nixvim module exists). Grep-able module name in parentheses.
 
 ## Coding
 - blink-cmp completion engine (lazyvim uses blink) — `plugins.blink-cmp` (coding/cmp.nix)
-- luasnip snippets + friendly-snippets — `plugins.luasnip` (coding/luasnip.nix)
+- luasnip snippets + friendly-snippets (`plugins.friendly-snippets`) — coding/luasnip.nix, coding/default.nix
 - mini.pairs / mini.surround (lazyvim mini-surround extra) — `plugins.mini.modules` (coding)
 - mini.bufremove — `plugins.mini.modules` (bufferline.nix)
+- ts-comments.nvim (treesitter-aware comments) — `plugins.ts-comments` (coding/default.nix)
+- nvim-ts-autotag (JSX close-tag) — `plugins.ts-autotag` (coding/default.nix)
+- ts-context-commentstring — `plugins.ts-context-commentstring` (coding/default.nix)
 - better-escape.nvim — `plugins.better-escape` (coding/better-escape.nix)
 - marks.nvim — `plugins.marks` (editor/marks.nix)
 
@@ -62,8 +65,7 @@ nixvim module exists). Grep-able module name in parentheses.
 - todo-comments — `plugins.todo-comments` (editor/todo-comments.nix)
 - persistence.nvim sessions + keymaps — `plugins.persistence` (util/persistence.nix)
 - nix-develop — `plugins.nix-develop` (util/nix-develop.nix)
-- neorg (notes workspace, concealer, tangle, export, dirman) — extraPlugins + setup
-  (neorg.nix; no nixvim module)
+- neorg (notes workspace, concealer, tangle, export, dirman) — `plugins.neorg` (neorg.nix)
 
 ## Batch 2 parity (lazyvim behavior matching)
 - grug-far search & replace (`<leader>sr`, transient, filetype prefill) — `plugins.grug-far` (editor/grug-far.nix)

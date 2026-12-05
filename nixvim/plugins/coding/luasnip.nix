@@ -1,9 +1,6 @@
 {
-  # snippet engine; friendly-snippets provided via extraPlugins in ./default.nix
+  # snippet engine; snippets from plugins.friendly-snippets (./default.nix)
   plugins.luasnip = {
     enable = true;
-    fromVscode = [
-      { lazyLoad = true; }
-    ];
   };
 }

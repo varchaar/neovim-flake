@@ -1,25 +1,17 @@
-{pkgs, ...}: {
-  # no nixvim module for neorg; plugin + setup mirrors lazyvim config
-  extraPlugins = [
-    pkgs.vimPlugins.neorg
-  ];
-
-  extraConfigLua = ''
-    require("neorg").setup({
+{
+  plugins.neorg = {
+    enable = true;
+    settings = {
       load = {
-        ["core.defaults"] = {},
-        ["core.concealer"] = {},
-        ["core.tangle"] = {},
-        ["core.export"] = {},
-        ["core.export.markdown"] = {},
-        ["core.dirman"] = {
-          config = {
-            workspaces = {
-              notes = "~/notes",
-            },
-          },
-        },
-      },
-    })
-  '';
+        "core.defaults".__empty = null;
+        "core.concealer".__empty = null;
+        "core.tangle".__empty = null;
+        "core.export".__empty = null;
+        "core.export.markdown".__empty = null;
+        "core.dirman".config.workspaces = {
+          notes = "~/notes";
+        };
+      };
+    };
+  };
 }

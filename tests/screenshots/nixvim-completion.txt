@@ -1,5 +1,5 @@
   1   hellohello world
-    󰉿 hello       own fox
+    1 the quick brown fox
     2 jumps over the lazy dog
     3 hello again
 ~

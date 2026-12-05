@@ -1,15 +1,10 @@
-{ pkgs, ... }: {
-  imports = [
-    ./cmp.nix
-    ./luasnip.nix
-    ./better-escape.nix
-  ];
-  extraPlugins = [
-    pkgs.vimPlugins.friendly-snippets
-    pkgs.vimPlugins.nvim-ts-context-commentstring
-  ];
-
+{
   plugins = {
+    friendly-snippets.enable = true;
+    ts-context-commentstring.enable = true;
+    ts-comments.enable = true;
+    ts-autotag.enable = true;
+
     #     luasnip = {
     #       enable = true;
     #       fromVscode = [
