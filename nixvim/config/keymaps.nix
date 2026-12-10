@@ -103,13 +103,7 @@
     {
       mode = "n";
       key = "n";
-      action = {
-        __raw = ''
-          function()
-            return ("Nn")[vim.v.searchforward] .. "zv"
-          end
-        '';
-      };
+      action = "'Nn'[v:searchforward].'zv'";
       options = {
         desc = "Next Search Result";
         expr = true;
@@ -118,13 +112,7 @@
     {
       mode = "n";
       key = "N";
-      action = {
-        __raw = ''
-          function()
-            return ("nN")[vim.v.searchforward] .. "zv"
-          end
-        '';
-      };
+      action = "'nN'[v:searchforward].'zv'";
       options = {
         desc = "Prev Search Result";
         expr = true;
